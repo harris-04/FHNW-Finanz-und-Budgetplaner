@@ -1,0 +1,1 @@
+print("Willkommen beim FHNW Finanz- und Budgetplaner!")
