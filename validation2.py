@@ -1,7 +1,7 @@
 """Gemeinsame Prüfungen und exakte Betragsformatierung."""
 
 from datetime import date
-#tedtttttttt
+
 
 CATEGORIES = (
     "Essen", "Kleidung", "Freizeit", "Transport", "Wohnen",
