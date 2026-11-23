@@ -1,3 +1,6 @@
+# Verantwortlichkeit: Harris
+
+
 from stories.overview import show_transactions
 from validaton import (
     read_category, read_choice, read_kind, read_value, validate_category,
