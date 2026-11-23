@@ -1,6 +1,6 @@
-"""
-Valdierte JSON Datei laden und in eine temporäre Datei speichern
-"""
+# Verantwortlichkeit: Harris
+
+# Valdierte JSON Datei laden und in eine temporäre Datei speichern
 
 import json
 from pathlib import Path
