@@ -1,3 +1,5 @@
+# Verantwortlichkeit: Harris
+
 
 from stories.filters import filter_transactions
 from validation import format_money, read_value, validate_month
