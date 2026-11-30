@@ -106,7 +106,6 @@ def start_application(path=DEFAULT_PATH):
         print("Datendatei konnte nicht geladen werden:", error)
         print("Start abgebrochen. Vorhandene Datei bleibt unverändert.")
         return 1
-    print("KI-unterstützte Lernreferenz – keine studentische Abgabe.")
     print("Datendatei:", Path(path).resolve())
     try:
         run_menu(data, path)
