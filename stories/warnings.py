@@ -1,10 +1,20 @@
-# Verantwortlichkeit: Ashmitha
+#Verantwortlich: Ashmitha
+#US 10 – Budgetwarnungen
 
-from validation import require_integer
+WARNING_PERCENT = 80
 
 
 def warning_needed(spent, limit):
-    # Prüfe, ob mindestens 80 % des Budgets verbraucht sind.
-    require_integer(spent, 0)
-    require_integer(limit)
-    return spent * 100 >= limit * 80
+    #Prüfe die Warnschwelle exakt mit ganzzahligen Rappen.
+    return spent * 100 >= limit * WARNING_PERCENT
+
+
+def warning_message(spent, limit):
+    #Bestimme die bisherige Meldung für ein vorhandenes Budget.
+    if spent > limit:
+        return "Budget überschritten"
+    if spent == limit:
+        return "Budget vollständig erreicht"
+    if warning_needed(spent, limit):
+        return "Budget fast erreicht"
+    return "Budget im normalen Bereich"
