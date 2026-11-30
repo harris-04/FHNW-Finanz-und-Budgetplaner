@@ -146,12 +146,6 @@ projektordner/
 │   ├── warnings.py         # US 10
 │   ├── savings.py          # US 11
 │   └── storage.py          # US 12
-├── demo.py                 # Optionale fiktive Demodaten
-├── examples/                # Beispieldaten
-├── data/                    # Lokale Finanzdaten (nicht veröffentlichen)
-├── tests/                  # Automatisierte Tests
-├── learning_tests/         # Einfache Lernbeispiele
-├── docs/                   # Ergänzende Projektdokumentation
 ├── README.md
 └── .gitignore
 ```
