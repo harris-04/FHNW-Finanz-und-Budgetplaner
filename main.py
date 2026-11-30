@@ -1,4 +1,4 @@
-print("Willkommen beim FHNW Finanz- und Budgetplaner!")
+
 
 import sys
 from pathlib import Path

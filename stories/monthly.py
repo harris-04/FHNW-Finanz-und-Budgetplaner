@@ -9,7 +9,7 @@ def monthly_statistics(items, month):
     # Berechnet Einnahmen, Ausgaben und den Überschuss (Einnahmen - Ausgaben) für einen Monat in Rappen.
     income = 0
     expenses = 0
-    for item in filter_transactions(item, month=month):
+    for item in filter_transactions(items, month=month):
         if item ["type"] == "income":
             income += item["amount_rappen"]
         else:

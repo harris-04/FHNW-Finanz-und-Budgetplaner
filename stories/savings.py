@@ -7,7 +7,8 @@ def add_goal (data, name, target, saved):
     "Lege ein Ziel an: Bereits Gespartes darf null sein"
     name = validate_text (name)
     require_integer (target)
-    identifier = data ("next_goal_id")
+    require_integer(saved, 0)
+    identifier = data["next_goal_id"]
     data ["savings_goals"].append({"id": identifier, "name": name, "target_rappen": target, "saved_rappen": saved})
     data ["next_goal_id"] += 1
     return identifier
@@ -64,18 +65,20 @@ def savings_dialog (data):
     if choice == "1":
         name = read_value ("Bezeichnung:", "text")
         target = read_amount ("Zielbetrag")
-        saved = read_amount ("Bereits gespart", allow_zero = True)
-        add_goal == "2":
+        add_goal(data, name, target, saved)
+        show_goal(data)
     elif choice == "2":
-        show_goal (data)
-        identifier = read_id ("Sparziel-ID:")
-        saved = read_amount ("Neuer gesparter Gesamtbetrag", allow_zero = True)
-        add_goal (data, name, target, saved)
-    elif choice == "2":
-        show_goal (data)
-        identifier = read_id ("Sparziel-ID:")
-        saved = read_amount ("Sparziel-ID:")
-        update_saved (data, identifier, saved)
+        show_goal(data)
+        identifier = read_id("Sparziel-ID:")
+        saved = read_amount(
+            "Neuer gesparter Gesamtbetrag",
+            allow_zero=True
+        )
+        update_saved(data, identifier, saved)
+        show_goal(data)
+
+    elif choice == "3":
+        show_goal(data)
         show_goal (data)
 
 

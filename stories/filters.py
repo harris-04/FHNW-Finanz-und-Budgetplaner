@@ -2,7 +2,7 @@
 
 
 from stories.overview import show_transactions
-from validaton import (
+from validation import (
     read_category, read_choice, read_kind, read_value, validate_category,
     validate_date, validate_month, validate_type,
 )
@@ -63,8 +63,8 @@ def filter_dialog(items):
             month = read_value("Monat (YYYY-MM):", "month")
             result = filter_transactions(items, month=month)
         elif choice == "2":
-            start, end = read_period
-            result = filter_transactions(items, start=star, end=end)
+            start, end = read_period()
+            result = filter_transactions(items, start=start, end=end)
         elif choice == "3":
             category = read_category()
             result = filter_transactions(items, category=category)

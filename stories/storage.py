@@ -18,7 +18,7 @@ def empty_data():
     Erzeuge für jeden Aufruf einen unabhängigen Datenbestand.
     """
     return {
-        "transactions": [], "budget": {}, "savings_goals": [],
+        "transactions": [], "budgets": {}, "savings_goals": [],
         "next_transaction_id": 1, "next_goal_id": 1
     }
 
@@ -65,13 +65,13 @@ def validate_data(data):
     ids = []
     for goal in data["savings_goals"]:
         check_keys(goal, ("id", "name", "target_rappen", "saved_rappen"))
-        require_integer(goal,["id"])
-        validate_text(goal,["name"])
-        require_integer(goal,["target_rappen"])
-        require_integer(goal,["saved_rappen"], 0)
+        require_integer(goal["id"])
+        validate_text(goal["name"])
+        require_integer(goal["target_rappen"])
+        require_integer(goal["saved_rappen"], 0)
         ids.append(goal["id"])
-    validate_ids(ids, data("next_goals_id"))
-    for month, amount in data["budgets".items()]:
+    validate_ids(ids, data["next_goal_id"])
+    for month, amount in data["budgets"].items():
         validate_month(month)
         require_integer(amount)
     return data
@@ -84,7 +84,7 @@ def load_data (path=DEFAULT_PATH):
         with open(path, "r", encoding="utf-8") as stream:
             data = json.load(stream)
     except FileNotFoundError:
-        return(empty_data)
+        return empty_data()
     except (ValueError, UnicodeError, RecursionError) as error:
         raise ValueError(f"Die Datei konnte nicht gelesen werden: {error}") from error
     return validate_data(data)
