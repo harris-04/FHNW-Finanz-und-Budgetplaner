@@ -15,9 +15,9 @@ def transaction_lines (items):
                       f"{format_money (item ['amount_rappen'])} | " 
                       f"{item['category']} | {item ['description']}")
 
-        if not lines:
-            lines.append ("Keine Transaktionen gefunden.")
-        return lines
+    if not lines:
+        lines.append ("Keine Transaktionen gefunden.")
+    return lines
 
 def show_transactions (items):
     "Gib alle Zeilen oder eine Meldung bei leerem Ergebnis aus."
