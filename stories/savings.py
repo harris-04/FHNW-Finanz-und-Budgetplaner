@@ -65,6 +65,7 @@ def savings_dialog (data):
     if choice == "1":
         name = read_value ("Bezeichnung:", "text")
         target = read_amount ("Zielbetrag")
+        saved = read_amount ("Bereits gespart", allow_zero = True)
         add_goal(data, name, target, saved)
         show_goal(data)
     elif choice == "2":
@@ -79,7 +80,6 @@ def savings_dialog (data):
 
     elif choice == "3":
         show_goal(data)
-        show_goal (data)
 
 
 
