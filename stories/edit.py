@@ -8,7 +8,7 @@ from validation import read_id, read_kind, read_transaction
 
 def edit_transaction(data, identifier, kind, day, amount, category,
                      description):
-    """Ersetze alle Angaben erst nach vollständiger Prüfung."""
+    # Ersetze alle Angaben erst nach vollständiger Prüfung.
     old = find_transaction(data, identifier)
     replacement = make_transaction(
         identifier, kind, day, amount, category, description,
@@ -17,7 +17,7 @@ def edit_transaction(data, identifier, kind, day, amount, category,
 
 
 def edit_dialog(data):
-    """Zeige den alten Eintrag und erfasse seine Ersatzwerte."""
+    # Zeige den alten Eintrag und erfasse seine Ersatzwerte.
     show_transactions(data["transactions"])
     identifier = read_id("Zu bearbeitende ID:")
     old = find_transaction(data, identifier)
