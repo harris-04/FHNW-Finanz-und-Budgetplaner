@@ -5,7 +5,7 @@ from validation import read_transaction
 
 def add_expense (data, day, amount, category, description):
     "Erfasse eine Ausgabe über die gemeinsame Transaktionsprüfung"
-    return add_transaction (data, day, amount, category, description)
+    return add_transaction (data, "expense", day, amount, category, description)
 
 def expense_dialog (data):
     "Erfasse alle Angaben und füge die geprüfte Buchung hinzu"
