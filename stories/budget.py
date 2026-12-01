@@ -10,14 +10,14 @@ from validation import (
 
 
 def set_budget(data, month, amount):
-    """Lege ein positives Monatsbudget an oder ersetze es."""
+    # Lege ein positives Monatsbudget an oder ersetze es."""
     validate_month(month)
     require_integer(amount)
     data["budgets"][month] = amount
 
 
 def budget_status(data, month):
-    """Berechne Restbudget und Warnung ohne Gleitkommazahlen."""
+    # Berechne Restbudget und Warnung ohne Gleitkommazahlen."""
     validate_month(month)
     if month not in data["budgets"]:
         return None
@@ -31,7 +31,7 @@ def budget_status(data, month):
 
 
 def show_budget(data, month):
-    """Zeige Budget, tatsächliche Ausgaben, Rest und Warnung."""
+    # Zeige Budget, tatsächliche Ausgaben, Rest und Warnung."""
     result = budget_status(data, month)
     print("MONATSBUDGET –", month)
     if result is None:
@@ -44,7 +44,7 @@ def show_budget(data, month):
 
 
 def budget_dialog(data):
-    """Lege ein Budget fest, ändere es oder zeige es an."""
+    # Lege ein Budget fest, ändere es oder zeige es an."""
     print("1. Budget festlegen/ändern\n2. Budget anzeigen\n0. Zurück")
     choice = read_choice("Auswahl:", ("0", "1", "2"))
     if choice == "0":
@@ -56,7 +56,7 @@ def budget_dialog(data):
 
 
 def show_budget_warnings(data, months):
-    """Warne für betroffene Monate anhand des gespeicherten Bestands."""
+    #Warne für betroffene Monate anhand des gespeicherten Bestands."""
     for month in months:
         result = budget_status(data, month)
         if result is None:
