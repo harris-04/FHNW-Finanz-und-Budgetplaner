@@ -1,7 +1,8 @@
-"Zuständigkeit: Akshigan"
+#Zuständigkeit: Akshigan
+# Sparziele werden unabhängig von Transaktionen geführt"
 
-"Sparziele werden unabhängig von Transaktionen geführt"
-from validation import (format_money, read_amount, read_choice, read_id, read_value, require_integer, validate_text)
+from input_helpers import (read_amount, read_choice, read_id, read_value)
+from validation import (format_money, require_integer, validate_text)
 
 def add_goal (data, name, target, saved):
     "Lege ein Ziel an: Bereits Gespartes darf null sein"
