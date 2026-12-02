@@ -2,7 +2,7 @@
 
 
 from stories.overview import show_transactions
-from input_helpers import (read_category, read_choice, read_kind, read_value) 
+from input_helpers import (read_category, read_choice, read_transaction_type, read_value) 
 from validation import (validate_category, validate_date, validate_month, validate_type,)
 
 
@@ -67,7 +67,7 @@ def filter_dialog(items):
             category = read_category()
             result = filter_transactions(items, category=category)
         elif choice == "4":
-            kind = read_kind()
+            kind = read_transaction_type()
             result = filter_transactions(items, kind=kind)
         else:
             start, end = read_period()

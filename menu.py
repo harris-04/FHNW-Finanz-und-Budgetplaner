@@ -13,7 +13,7 @@ from stories.monthly import show_month
 from stories.overview import show_transactions
 from stories.savings import savings_dialog
 from stories.storage import DEFAULT_PATH, empty_data, load_data, save_data
-from input_helpers import ask, read_value
+from input_helpers import ask_user, read_value
 
 
 MENU = """
@@ -57,7 +57,7 @@ def run_menu(data, path):
     while True:
         print(MENU)
         try:
-            choice = ask("Auswahl:")
+            choice = ask_user("Auswahl:")
             if choice == "0":
                 return
             candidate = copy_data(data)

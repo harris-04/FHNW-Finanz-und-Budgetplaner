@@ -1,9 +1,10 @@
 #Gemeinsame Funktionen für Benutzereingaben
+
 from constants import CATEGORIES
 from validation import (require_integer, parse_amount, validate_date, validate_month, validate_text)
 
-def ask(prompt):
-    """Erlaube bei jeder Eingabe Abbruch oder Programmende."""
+def ask_user(prompt):
+    #Erlaube bei jeder Eingabe Abbruch oder Programmende.
     value = input(prompt + " ").strip()
     if value.lower() == "/zurueck":
         raise InterruptedError("Eingabe abgebrochen.")
@@ -11,12 +12,11 @@ def ask(prompt):
         raise EOFError
     return value
 
-
-def read_value(prompt, kind):
-    """Wiederhole eine Eingabe bis zur erfolgreichen Validierung."""
+def read_value (prompt, kind):
+    #Wiederhole eine Eingabe bis zur erfolgreichen Validierung."""
     while True:
         try:
-            value = ask(prompt)
+            value = ask_user(prompt)
             if kind == "date":
                 return validate_date(value)
             elif kind == "month":
@@ -28,34 +28,34 @@ def read_value(prompt, kind):
 
 
 def read_amount(prompt, allow_zero=False):
-    """Lese einen CHF-Betrag und liefere ganze Rappen."""
+    #Lese einen CHF-Betrag und liefere ganze Rappen."""
     while True:
         try:
-            return parse_amount(ask(prompt + " (CHF):"), allow_zero)
+            return parse_amount(ask_user(prompt + " (CHF):"), allow_zero)
         except ValueError as error:
             print("Ungültiger Betrag:", error)
 
 
 def read_id(prompt):
-    """Lese eine positive ganzzahlige ID."""
+    #Lese eine positive ganzzahlige ID."""
     while True:
         try:
-            return require_integer(int(ask(prompt)))
+            return require_integer(int(ask_user(prompt)))
         except ValueError:
             print("Bitte eine positive ganzzahlige ID eingeben.")
 
 
 def read_choice(prompt, choices):
-    """Prüfe eine Auswahl anhand der sichtbaren Menüschlüssel."""
+    #Prüfe eine Auswahl anhand der sichtbaren Menüschlüssel."""
     while True:
-        choice = ask(prompt)
+        choice = ask_user(prompt)
         if choice in choices:
             return choice
         print("Ungültige Menüoption.")
 
 
 def read_category():
-    """Lese eine Ausgabenkategorie über eine nummerierte Auswahl."""
+    #Lese eine Ausgabenkategorie über eine nummerierte Auswahl."""
     choices = {}
     for index in range(len(CATEGORIES)):
         category = CATEGORIES[index]
@@ -65,8 +65,8 @@ def read_category():
     return choices[read_choice("Kategorie:", choices)]
 
 
-def read_kind():
-    """Lese Einnahme oder Ausgabe."""
+def read_transaction_type():
+    #Lese Einnahme oder Ausgabe."""
     choice = read_choice("1. Einnahme / 2. Ausgabe:", ("1", "2"))
     if choice == "1":
         return "income"
@@ -74,7 +74,7 @@ def read_kind():
 
 
 def read_transaction(kind):
-    """Sammle alle Felder, bevor eine Transaktion verändert wird."""
+    #Sammle alle Felder, bevor eine Transaktion verändert wird."""
     day = read_value("Datum (YYYY-MM-DD):", "date")
     amount = read_amount("Betrag")
     category = "Einnahmen"
