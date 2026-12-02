@@ -1,8 +1,9 @@
 # Verantwortlichkeit: Ashmitha
 # US 5 – Transaktionen bearbeiten
 
+from constants import EXPENSE_TYPE
 from stories.overview import show_transactions
-from transaction_core import find_transaction, make_transaction
+from transaction_core import find_transaction, create_transaction
 from input_helpers import read_id, read_transaction_type, read_transaction_details
 
 
@@ -10,7 +11,7 @@ def edit_transaction(data, identifier, kind, day, amount, category,
                      description):
     # Ersetze alle Angaben erst nach vollständiger Prüfung.
     old = find_transaction(data, identifier)
-    replacement = make_transaction(
+    replacement = create_transaction(
         identifier, kind, day, amount, category, description,
     )
     old.update(replacement)
@@ -23,7 +24,7 @@ def edit_dialog(data):
     old = find_transaction(data, identifier)
     show_transactions([old])
     months = []
-    if old["type"] == "expense":
+    if old["type"] == EXPENSE_TYPE:
         months.append(old["date"][:7])
     print("Bitte sämtliche neuen Werte eingeben.")
     fields = read_transaction_details(read_transaction_type())
@@ -32,6 +33,6 @@ def edit_dialog(data):
         fields["amount_rappen"], fields["category"], fields["description"],
     )
     new_month = fields["date"][:7]
-    if fields["type"] == "expense" and new_month not in months:
+    if fields["type"] == EXPENSE_TYPE and new_month not in months:
         months.append(new_month)
     return months
