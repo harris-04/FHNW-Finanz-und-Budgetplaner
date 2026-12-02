@@ -3,7 +3,7 @@
 
 from stories.overview import show_transactions
 from transaction_core import find_transaction
-from validation import read_choice, read_id
+from input_helpers import read_choice, read_id
 
 
 def delete_transaction(data, identifier):
