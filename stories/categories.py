@@ -1,7 +1,8 @@
 
 
 from stories.filters import filter_transactions
-from validation import CATEGORIES, format_money
+from constants import CATEGORIES
+from validation import format_money
 
 def category_totals (items, month=None):
     # Summiere ausschliesslich Ausgaben pro Kategorie
