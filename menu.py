@@ -13,7 +13,7 @@ from stories.monthly import show_month
 from stories.overview import show_transactions
 from stories.savings import savings_dialog
 from stories.storage import DEFAULT_PATH, empty_data, load_data, save_data
-from validation import ask, read_value
+from input_helpers import ask, read_value
 
 
 MENU = """
