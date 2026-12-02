@@ -4,7 +4,7 @@ from validation import (
     require_integer, validate_category, validate_date, validate_text,
     validate_type,
 )
-
+from constants import EXPENSE_TYPE, INCOME_CATEGORY
 
 def make_transaction(identifier, kind, day, amount, category, description):
     """Erzeuge eine vollständig geprüfte Transaktion."""
@@ -13,9 +13,9 @@ def make_transaction(identifier, kind, day, amount, category, description):
     validate_date(day)
     require_integer(amount)
     description = validate_text(description)
-    if kind == "expense":
+    if kind == EXPENSE_TYPE:
         validate_category(category)
-    elif category != "Einnahmen":
+    elif category != INCOME_CATEGORY:
         raise ValueError("Einnahmen verwenden die Kategorie Einnahmen.")
     return {
         "id": identifier, "type": kind, "date": day,
