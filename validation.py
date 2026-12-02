@@ -1,12 +1,10 @@
-"""Gemeinsame Prüfungen und exakte Betragsformatierung."""
+#Gemeinsame Prüfungen und exakte Betragsformatierung.
 
 from datetime import date
 from constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE, BUDGET_WARNING_PERCENT
 
 def require_integer(value, minimum=1):
-    """
-    Prüfe ganze Zahlen; bool ist trotz int-Verwandtschaft ungültig.
-    """
+    #Prüfe ganze Zahlen; bool ist trotz int-Verwandtschaft ungültig.
     if type(value) is not int or value < minimum:
         raise ValueError(f"Ganze Zahl ab {minimum} erforderlich.")
     return value
