@@ -3,10 +3,8 @@
 
 from stories.monthly import monthly_statistics
 from stories.warnings import warning_message, warning_needed
-from validation import (
-    format_money, read_amount, read_choice, read_value, require_integer,
-    validate_month,
-)
+from input_helpers import (read_amount, read_choice, read_value)
+from validation import (format_money, require_integer, validate_month)
 
 
 def set_budget(data, month, amount):
