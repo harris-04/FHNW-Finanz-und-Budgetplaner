@@ -1,7 +1,7 @@
 "US 2 - Ausgaben erfassen: Zuständigkeit: Akshigan"
 
 from transaction_core import add_transaction
-from validation import read_transaction
+from input_helpers import read_transaction
 
 def add_expense (data, day, amount, category, description):
     "Erfasse eine Ausgabe über die gemeinsame Transaktionsprüfung"
