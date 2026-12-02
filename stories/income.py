@@ -1,7 +1,7 @@
 # Verantwortlichkeit: Ashmitha
 
 from transaction_core import add_transaction
-from validation import read_transaction
+from input_helpers import read_transaction
 
 
 def add_income(data, day, amount, description):
