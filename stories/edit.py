@@ -3,7 +3,7 @@
 
 from stories.overview import show_transactions
 from transaction_core import find_transaction, make_transaction
-from validation import read_id, read_kind, read_transaction
+from input_helpers import read_id, read_kind, read_transaction
 
 
 def edit_transaction(data, identifier, kind, day, amount, category,
