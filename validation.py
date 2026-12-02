@@ -1,13 +1,7 @@
 """Gemeinsame Prüfungen und exakte Betragsformatierung."""
 
 from datetime import date
-
-
-CATEGORIES = (
-    "Essen", "Kleidung", "Freizeit", "Transport", "Wohnen",
-    "Gesundheit", "Sonstiges",
-)
-
+from constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE, BUDGET_WARNING_PERCENT
 
 def require_integer(value, minimum=1):
     """
@@ -91,7 +85,7 @@ def validate_text(value):
 
 def validate_type(value):
     """Prüfe die beiden erlaubten Transaktionstypen."""
-    if value not in ("income", "expense"):
+    if value not in (INCOME_TYPE, EXPENSE_TYPE):
         raise ValueError("Typ muss income oder expense sein.")
     return value
 
