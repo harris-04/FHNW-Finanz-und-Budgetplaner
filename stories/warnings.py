@@ -1,12 +1,11 @@
 #Verantwortlich: Ashmitha
 #US 10 – Budgetwarnungen
 
-WARNING_PERCENT = 80
-
+from constants import BUDGET_WARNING_PERCENT
 
 def warning_needed(spent, limit):
     #Prüfe die Warnschwelle exakt mit ganzzahligen Rappen.
-    return spent * 100 >= limit * WARNING_PERCENT
+    return spent * 100 >= limit * BUDGET_WARNING_PERCENT
 
 
 def warning_message(spent, limit):
