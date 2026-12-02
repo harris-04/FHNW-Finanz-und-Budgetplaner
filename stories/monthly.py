@@ -2,7 +2,8 @@
 
 
 from stories.filters import filter_transactions
-from validation import format_money, read_value, validate_month
+from input_helpers import read_value
+from validation import format_money, validate_month
 
 
 def monthly_statistics(items, month):
