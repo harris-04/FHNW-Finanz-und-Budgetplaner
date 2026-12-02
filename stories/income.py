@@ -1,7 +1,7 @@
 # Verantwortlichkeit: Ashmitha
 
 from transaction_core import add_transaction
-from input_helpers import read_transaction
+from input_helpers import read_transaction_details
 
 
 def add_income(data, day, amount, description):
@@ -13,7 +13,7 @@ def add_income(data, day, amount, description):
 
 def income_dialog(data):
     # Erfasse alle Angaben und füge die geprüfte Buchung hinzu.
-    fields = read_transaction("income")
+    fields = read_transaction_details("income")
     add_income(
         data, fields["date"], fields["amount_rappen"],
         fields["description"],

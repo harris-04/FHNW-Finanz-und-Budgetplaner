@@ -3,7 +3,7 @@
 
 from stories.overview import show_transactions
 from transaction_core import find_transaction, make_transaction
-from input_helpers import read_id, read_transaction_type, read_transaction
+from input_helpers import read_id, read_transaction_type, read_transaction_details
 
 
 def edit_transaction(data, identifier, kind, day, amount, category,
@@ -26,7 +26,7 @@ def edit_dialog(data):
     if old["type"] == "expense":
         months.append(old["date"][:7])
     print("Bitte sämtliche neuen Werte eingeben.")
-    fields = read_transaction(read_transaction_type())
+    fields = read_transaction_details(read_transaction_type())
     edit_transaction(
         data, identifier, fields["type"], fields["date"],
         fields["amount_rappen"], fields["category"], fields["description"],

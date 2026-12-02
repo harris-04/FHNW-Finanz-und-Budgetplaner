@@ -73,7 +73,7 @@ def read_transaction_type():
     return "expense"
 
 
-def read_transaction(kind):
+def read_transaction_details(kind):
     #Sammle alle Felder, bevor eine Transaktion verändert wird."""
     day = read_value("Datum (YYYY-MM-DD):", "date")
     amount = read_amount("Betrag")
