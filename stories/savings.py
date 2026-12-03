@@ -1,7 +1,7 @@
 #Zuständigkeit: Akshigan
 # Sparziele werden unabhängig von Transaktionen geführt"
 
-from input_helpers import (read_amount, read_choice, read_id, read_value)
+from input_helpers import (read_amount, read_choice, read_id, read_text)
 from validation import (format_money, require_integer, validate_text)
 
 def add_goal (data, name, target, saved):
@@ -64,7 +64,7 @@ def savings_dialog (data):
     if choice == "0":
         return
     if choice == "1":
-        name = read_value ("Bezeichnung:", "text")
+        name = read_text ("Bezeichnung:")
         target = read_amount ("Zielbetrag")
         saved = read_amount ("Bereits gespart", allow_zero = True)
         add_goal(data, name, target, saved)

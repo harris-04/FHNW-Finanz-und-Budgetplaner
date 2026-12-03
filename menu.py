@@ -13,7 +13,7 @@ from stories.monthly import show_month
 from stories.overview import show_transactions
 from stories.savings import savings_dialog
 from stories.storage import DEFAULT_PATH, empty_data, load_data, save_data
-from input_helpers import ask_user, read_value
+from input_helpers import ask_user, read_month
 
 
 MENU = """
@@ -81,7 +81,7 @@ def run_menu(data, path):
             elif choice == "9":
                 budget_dialog(candidate)
             elif choice == "10":
-                month = read_value("Monat (YYYY-MM):", "month")
+                month = read_month("Monat (YYYY-MM):")
                 show_budget(candidate, month)
             elif choice == "11":
                 savings_dialog(candidate)
