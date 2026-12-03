@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from stories.budget import budget_dialog, show_budget, show_budget_warnings
+from planning.budget import budget_dialog, show_budget, show_budget_warnings
 from stories.categories import show_categories
 from stories.delete import delete_dialog
 from stories.edit import edit_dialog

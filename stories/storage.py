@@ -5,7 +5,7 @@
 import json
 from pathlib import Path
 
-from transaction_core import make_transaction
+from transaction_core import create_transaction
 from validation import require_integer, validate_month, validate_text
 
 
@@ -57,7 +57,7 @@ def validate_data(data):
         check_keys(item, (
             "id", "type", "date", "amount_rappen", "category", "description",
         ))
-        make_transaction(
+        create_transaction(
             item["id"], item["type"], item["date"], item["amount_rappen"], item["category"], item["description"]
         )
         ids.append(item["id"])

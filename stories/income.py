@@ -1,5 +1,6 @@
 # Verantwortlichkeit: Ashmitha
 
+from constants import INCOME_TYPE, INCOME_CATEGORY
 from transaction_core import add_transaction
 from input_helpers import read_transaction_details
 
@@ -7,13 +8,13 @@ from input_helpers import read_transaction_details
 def add_income(data, day, amount, description):
     # Erfasse eine Einnahme über die gemeinsame Transaktionsprüfung.
     return add_transaction(
-        data, "income", day, amount, "Einnahmen", description,
+       data, INCOME_TYPE, day, amount, INCOME_CATEGORY, description,
     )
 
 
 def income_dialog(data):
     # Erfasse alle Angaben und füge die geprüfte Buchung hinzu.
-    fields = read_transaction_details("income")
+    fields = read_transaction_details(INCOME_TYPE)
     add_income(
         data, fields["date"], fields["amount_rappen"],
         fields["description"],
