@@ -4,7 +4,7 @@
 
 from stories.monthly import monthly_statistics
 from constants import BUDGET_WARNING_PERCENT
-from input_helpers import (read_amount, read_choice, read_value)
+from input_helpers import (read_amount, read_choice, read_month)
 from validation import (format_money, require_integer, validate_month)
 
 def is_budget_warning_needed(spent, limit):
@@ -62,7 +62,7 @@ def budget_dialog(data):
     choice = read_choice("Auswahl:", ("0", "1", "2"))
     if choice == "0":
         return
-    month = read_value("Monat (YYYY-MM):", "month")
+    month = read_month("Monat (YYYY-MM):")
     if choice == "1":
         set_budget(data, month, read_amount("Monatsbudget"))
     show_budget(data, month)

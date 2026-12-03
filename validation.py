@@ -68,7 +68,10 @@ def validate_month(value):
     """Prüfe Jahr und Monat einschliesslich der führenden Nullen."""
     if not isinstance(value, str) or len(value) != 7:
         raise ValueError("Monat als YYYY-MM eingeben.")
-    validate_date(value + "-01")
+    try:
+        validate_date(value + "-01")
+    except ValueError:
+        raise ValueError("Ungültiger Monat; erwartet wird YYYY-MM.")
     return value
 
 
