@@ -4,7 +4,7 @@ from stories.filters import filter_transactions
 from constants import CATEGORIES
 from validation import format_money
 
-def category_totals (items, month=None):
+def calculate_category_totals (items, month=None):
     # Summiere ausschliesslich Ausgaben pro Kategorie
     totals = {}
     for category in CATEGORIES:
@@ -17,7 +17,7 @@ def show_categories (items):
     # Zeigt Gesamtausgaben aller Monate pro Kategorie
     print ("AUSGABEN NACH KATEGORIEN - ALLE MONATE")
     total = 0
-    for category, amount in category_totals (items).items():
+    for category, amount in calculate_category_totals (items).items():
         print (f"{category}: {format_money(amount)}")
         total += amount
     print ("Total:", format_money(total))
