@@ -1,6 +1,6 @@
 
 
-from stories.filters import filter_transactions
+from reports.analysis import filter_transactions
 from constants import CATEGORIES
 from validation import format_money
 

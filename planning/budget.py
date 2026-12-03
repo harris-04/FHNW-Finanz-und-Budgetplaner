@@ -2,7 +2,7 @@
 # US 9 – Monatsbudget verwalten
 # US 10 – Budgetwarnungen
 
-from stories.monthly import monthly_statistics
+from reports.analysis import monthly_statistics
 from constants import BUDGET_WARNING_PERCENT
 from input_helpers import (read_amount, read_choice, read_month)
 from validation import (format_money, require_integer, validate_month)

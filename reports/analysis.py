@@ -2,8 +2,8 @@
 
 
 from reports.overview import show_transactions
-from input_helpers import (read_category, read_choice, read_transaction_type, read_value) 
-from validation import (validate_category, validate_date, validate_month, validate_type,)
+from input_helpers import read_category, read_choice, read_date_range, read_month, read_transaction_type
+from validation import format_money, validate_category, validate_date, validate_month, validate_type
 
 
 def filter_transactions(items, month=None, start=None, end=None,
@@ -38,16 +38,6 @@ def filter_transactions(items, month=None, start=None, end=None,
     return result
 
 
-def read_period():
-    # Fragt den Benutzer nach einem Start- und Enddatum.
-    while True:
-        start = read_value("Von (YYYY-MM-DD):", "date")
-        end = read_value("Bis (YYYY-MM-DD):", "date")
-        if end >= start:
-            return start, end
-        print("Enddatum darf nicht vor dem Startdatum liegen.")
-
-
 def filter_dialog(items):
     # Zeigt das Filter-Menü an und führt den gewählten Filter aus.
     while True:
@@ -58,10 +48,10 @@ def filter_dialog(items):
         if choice == "0":
             return
         if choice == "1":
-            month = read_value("Monat (YYYY-MM):", "month")
+            month = read_month("Monat (YYYY-MM):")
             result = filter_transactions(items, month=month)
         elif choice == "2":
-            start, end = read_period()
+            start, end = read_date_range()
             result = filter_transactions(items, start=start, end=end)
         elif choice == "3":
             category = read_category()
@@ -70,7 +60,7 @@ def filter_dialog(items):
             kind = read_transaction_type()
             result = filter_transactions(items, kind=kind)
         else:
-            start, end = read_period()
+            start, end = read_date_range()
             category = read_category()
             result = filter_transactions(
                 items, start=start, end=end, category=category,
@@ -78,5 +68,31 @@ def filter_dialog(items):
         show_transactions(result)
 
 
-    
+def monthly_statistics(items, month):
+    # Berechnet Einnahmen, Ausgaben und Überschuss für einen Monat.
+    income = 0
+    expenses = 0
+
+    for item in filter_transactions(items, month=month):
+        if item["type"] == "income":
+            income += item["amount_rappen"]
+        else:
+            expenses += item["amount_rappen"]
+
+    return {
+        "income": income,
+        "expenses": expenses,
+        "surplus": income - expenses,
+    }
+
+
+def show_monthly_statistics(items):
+    # Zeigt die Monatsstatistik in der Konsole an.
+    month = read_month("Monat (YYYY-MM):")
+    result = monthly_statistics(items, month)
+
+    print("MONATSSTATISTIK -", month)
+    print("Einnahmen:", format_money(result["income"]))
+    print("Ausgaben:", format_money(result["expenses"]))
+    print("Monatsüberschuss:", format_money(result["surplus"]))
 
