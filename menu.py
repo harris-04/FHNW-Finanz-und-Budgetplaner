@@ -11,7 +11,7 @@ from stories.filters import filter_dialog
 from stories.income import income_dialog
 from stories.monthly import show_month
 from stories.overview import show_transactions
-from stories.savings import savings_dialog
+from planning.savings import savings_dialog
 from stories.storage import DEFAULT_PATH, empty_data, load_data, save_data
 from input_helpers import ask_user, read_month
 

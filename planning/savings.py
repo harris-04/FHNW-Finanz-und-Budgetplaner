@@ -40,7 +40,7 @@ def goal_progress (goal):
             "percent": f"{progress:.2f}%",
             "reached": saved >= target}
 
-def show_goal (data):
+def show_savings_goals (data):
     "Zeige alle Sparziele mit Fortschritt und Restbetrag"
     if not data ["savings_goals"]:
         print ("Kein Sparziel vorhanden.")
@@ -68,19 +68,19 @@ def savings_dialog (data):
         target = read_amount ("Zielbetrag")
         saved = read_amount ("Bereits gespart", allow_zero = True)
         add_goal(data, name, target, saved)
-        show_goal(data)
+        show_savings_goals(data)
     elif choice == "2":
-        show_goal(data)
+        show_savings_goals(data)
         identifier = read_id("Sparziel-ID:")
         saved = read_amount(
             "Neuer gesparter Gesamtbetrag",
             allow_zero=True
         )
         update_saved(data, identifier, saved)
-        show_goal(data)
+        show_savings_goals(data)
 
     elif choice == "3":
-        show_goal(data)
+        show_savings_goals(data)
 
 
 
