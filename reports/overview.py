@@ -1,10 +1,10 @@
-"US 3 - Transaktionen anzeigen: Geplante Zuständigkeit: Akshigan"
+#US 3 - Transaktionen anzeigen: Geplante Zuständigkeit: Akshigan
 
 from validation import format_money
 
 
 def transaction_lines (items):
-    "Erfasse lesbare Zeilen in Erfassungsreihenfolge"
+    #Erfasse lesbare Zeilen in Erfassungsreihenfolge
     lines = []
     for item in items:
         if item ["type"] == "income":
