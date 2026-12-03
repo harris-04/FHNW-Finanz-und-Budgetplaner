@@ -9,22 +9,20 @@ from transaction_core import create_transaction
 from validation import require_integer, validate_month, validate_text
 
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_PATH = PROJECT_DIR / "data" / "finance_data.json"
 
 
-def empty_data():
-    """
-    Erzeuge für jeden Aufruf einen unabhängigen Datenbestand.
-    """
+def create_empty_data():
+    # Erstellt eine neue, leere Datenstruktur.
     return {
         "transactions": [], "budgets": {}, "savings_goals": [],
         "next_transaction_id": 1, "next_goal_id": 1
     }
 
 
-def check_keys(value, expected):
-    """Weise unbekannte oder fehlende Felder zurück."""
+def check_data_fields(value, expected):
+    # Kontrolliert, ob das Dictionary genau die richtigen Schlüssel hat.
     if not isinstance(value, dict):
         raise ValueError("Ungültige Datenstrucktur oder unbekannte Felder")
     if len(value) != len (expected):
@@ -35,7 +33,7 @@ def check_keys(value, expected):
 
 
 def validate_ids(ids, next_id):
-    """Kontrolliert auf doppelte IDs und prüft den ID-Zähler."""
+    # Stellt sicher, dass jede ID gültig und einzigartig ist.
     require_integer(next_id)
     seen = []
     for identifier in ids:
@@ -45,8 +43,8 @@ def validate_ids(ids, next_id):
 
 
 def validate_data(data):
-    """Prüft alle Finanzdaten (Transaktionen, Sparziele, Budgets) auf logische Fehler."""
-    check_keys(data, empty_data())
+    # Prüft, ob alle gespeicherten Finanzdaten gültig sind. Also, ob Liste; Dic.
+    check_data_fields(data, create_empty_data())
     for name in ("transactions", "savings_goals"):
         if not isinstance(data[name], list):
             raise ValueError(f"{name} muss eine Liste sein.")
@@ -54,7 +52,7 @@ def validate_data(data):
         raise ValueError("budgets muss ein Dictionary sein.")
     ids = []
     for item in data["transactions"]:
-        check_keys(item, (
+        check_data_fields(item, (
             "id", "type", "date", "amount_rappen", "category", "description",
         ))
         create_transaction(
@@ -64,7 +62,7 @@ def validate_data(data):
     validate_ids(ids, data["next_transaction_id"])
     ids = []
     for goal in data["savings_goals"]:
-        check_keys(goal, ("id", "name", "target_rappen", "saved_rappen"))
+        check_data_fields(goal, ("id", "name", "target_rappen", "saved_rappen"))
         require_integer(goal["id"])
         validate_text(goal["name"])
         require_integer(goal["target_rappen"])
@@ -84,7 +82,7 @@ def load_data (path=DEFAULT_PATH):
         with open(path, "r", encoding="utf-8") as stream:
             data = json.load(stream)
     except FileNotFoundError:
-        return empty_data()
+        return create_empty_data()
     except (ValueError, UnicodeError, RecursionError) as error:
         raise ValueError(f"Die Datei konnte nicht gelesen werden: {error}") from error
     return validate_data(data)

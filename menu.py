@@ -12,7 +12,7 @@ from transactions.income import income_dialog
 from stories.monthly import show_month
 from reports.overview import show_transactions
 from planning.savings import savings_dialog
-from stories.storage import DEFAULT_PATH, empty_data, load_data, save_data
+from file_storage import DEFAULT_PATH, create_empty_data, load_data, save_data
 from input_helpers import ask_user, read_month
 
 
@@ -39,7 +39,7 @@ def copy_data(data):
     """
     Kopiere die Listen und flachen Dictionaries unseres Datenmodells.
     """
-    candidate = empty_data()
+    candidate = create_empty_data()
     for transaction in data["transactions"]:
         candidate["transactions"].append(transaction.copy())
     for month in data["budgets"]:

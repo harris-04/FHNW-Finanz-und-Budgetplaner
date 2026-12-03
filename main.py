@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from menu import start_application
-from stories.storage import DEFAULT_PATH
+from file_storage import DEFAULT_PATH
 
 
 def main(path=DEFAULT_PATH):
