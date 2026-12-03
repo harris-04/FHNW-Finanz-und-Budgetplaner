@@ -1,6 +1,6 @@
 #Gemeinsame Funktionen für Benutzereingaben
 
-from constants import CATEGORIES
+from constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE, INCOME_CATEGORY
 from validation import (require_integer, parse_amount, validate_date, validate_month, validate_text)
 
 def ask_user(prompt):
@@ -38,8 +38,8 @@ def read_date (prompt):
 def read_date_range ():
     #Lese und überprüfe einen Datumszeitraum.
     while True:
-        start = read_date ("Von (YYY-MM-DD):")
-        end = read_date ("Bis (YYY-MM-DD):")
+        start = read_date ("Von (YYYY-MM-DD):")
+        end = read_date ("Bis (YYYY-MM-DD):")
         if end >= start:
             return start, end
         print ("Enddatum darf nicht vor dem Startdatum liegen.")
@@ -105,16 +105,16 @@ def read_transaction_type():
     #Lese Einnahme oder Ausgabe."""
     choice = read_choice("1. Einnahme / 2. Ausgabe:", ("1", "2"))
     if choice == "1":
-        return "income"
-    return "expense"
+        return INCOME_TYPE
+    return EXPENSE_TYPE
 
 
 def read_transaction_details(kind):
     #Sammle alle Felder, bevor eine Transaktion verändert wird."""
     day = read_date("Datum (YYYY-MM-DD):")
     amount = read_amount("Betrag")
-    category = "Einnahmen"
-    if kind == "expense":
+    category = INCOME_CATEGORY
+    if kind == EXPENSE_TYPE:
         category = read_category()
     description = read_text("Beschreibung:")
     return {
