@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Persönliche Finanz- und Testdaten
+/data/
+
+# macOS-Dateien
+.DS_Store
+
+# Automatisch erzeugte Python-Dateien
+__pycache__/
+*.pyc

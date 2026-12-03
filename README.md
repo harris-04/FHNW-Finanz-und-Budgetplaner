@@ -43,18 +43,8 @@ Standardmässig speichert die Anwendung unter `data/finance_data.json`. Für Tes
 python3 main.py --data data/testdaten.json
 ```
 
-Unter Windows entsprechend `py -3 main.py --data data/testdaten.json` verwenden. Die Datei wird bei der ersten erfolgreichen Änderung angelegt. Der Ordner `data/` muss im Projekt vorhanden sein; die Anwendung erstellt fehlende Unterordner bei Bedarf.
+Unter Windows entsprechend `py -3 main.py --data data/testdaten.json` verwenden. Die Datendatei wird bei der ersten erfolgreichen Änderung angelegt. Der Ordner `data/` muss nicht vorab vorhanden sein; beim Speichern erstellt die Anwendung fehlende Unterordner bei Bedarf.
 
-### Demonstration mit fiktiven Daten
-
-Wenn die Datei `demo.py` im Repository enthalten ist, kann eine **separate** Demodatei erzeugt und geöffnet werden, ohne die normalen Finanzdaten zu verändern:
-
-```bash
-python3 demo.py --output data/demo_muster.json
-python3 main.py --data data/demo_muster.json
-```
-
-Für einen neuen Demolauf einen neuen Dateinamen wählen: `demo.py` überschreibt bewusst keine bestehende Datei.
 
 ## Funktionen und User Stories
 
@@ -75,7 +65,7 @@ Alle wesentlichen Funktionen sind über das Hauptmenü erreichbar:
 | 11 | **US 11 – Sparziele** | Sparziele erfassen sowie Fortschritt und Restbetrag anzeigen |
 | Automatisch | **US 12 – Daten speichern** | Änderungen als JSON speichern und beim nächsten Start laden |
 
-Mit **`0`** wird ein Menü verlassen beziehungsweise das Programm beendet. Bei Eingabeaufforderungen führt **`/zurueck`** zum Hauptmenü; mit **`/ende`** wird das Programm beendet.
+Mit **`0`** wird ein Menü verlassen beziehungsweise das Programm beendet. Bei Eingabeaufforderungen bricht **`/zurueck`** die aktuelle Eingabe ab; mit **`/ende`** wird das Programm beendet.
 
 ### Beispiel: Eine Ausgabe erfassen
 
@@ -125,32 +115,65 @@ Ab 80 % erscheint nach dem erfolgreichen Speichern einer relevanten Ausgabe bezi
 
 ## Technischer Aufbau
 
-Das Programm besteht aus mehreren kleinen Python-Modulen. `main.py` dient nur zum Starten; `menu.py` steuert das Hauptmenü. Die einzelnen User Stories sind in `stories/` getrennt.
+Unser Programm ist in mehrere Python-Module aufgeteilt. Die Module sind nach ihren jeweiligen Aufgaben gruppiert, damit der Code übersichtlich und verständlich bleibt.
+
+Die `main.py` startet die Anwendung. Die `menu.py` stellt das Hauptmenü bereit und ruft die einzelnen Programmfunktionen auf.
+
+### Projektstruktur
 
 ```text
-projektordner/
-├── main.py                 # Programmstart (ca. 31 Zeilen in der Referenz)
-├── menu.py                 # Hauptmenü und Aufruf der Story-Funktionen
-├── validation.py           # Eingabe- und Datenvalidierung
-├── transaction_core.py     # Gemeinsame Transaktionslogik und IDs
-├── stories/
-│   ├── income.py           # US 1
-│   ├── expenses.py         # US 2
-│   ├── overview.py         # US 3
-│   ├── filters.py          # US 4
-│   ├── edit.py             # US 5
-│   ├── delete.py           # US 6
-│   ├── categories.py       # US 7
-│   ├── monthly.py          # US 8
-│   ├── budget.py           # US 9
-│   ├── warnings.py         # US 10
-│   ├── savings.py          # US 11
-│   └── storage.py          # US 12
+FHNW-Finanz-und-Budgetplaner/
+├── main.py
+├── menu.py
+├── constants.py
+├── validation.py
+├── input_helpers.py
+├── transaction_core.py
+├── file_storage.py
+│
+├── transactions/
+│   ├── income.py
+│   ├── expenses.py
+│   ├── edit.py
+│   └── delete.py
+│
+├── reports/
+│   ├── overview.py
+│   ├── categories.py
+│   └── analysis.py
+│
+├── planning/
+│   ├── budget.py
+│   └── savings.py
+│
 ├── README.md
 └── .gitignore
 ```
 
-**Zusammenarbeit der Module:** `main.py` startet `menu.py`. Das Menü ruft die Story-Funktionen auf. `validation.py` überprüft Eingaben, `transaction_core.py` stellt gemeinsam benötigte Transaktionsfunktionen bereit und `stories/storage.py` übernimmt die dauerhafte Speicherung.
+### Aufgaben der Module
+
+| Modul | Aufgabe |
+|---|---|
+| `main.py` | Startet das Programm. |
+| `menu.py` | Zeigt das Hauptmenü und verarbeitet die Menüauswahl. |
+| `constants.py` | Enthält gemeinsam verwendete feste Werte, beispielsweise Transaktionstypen und Kategorien. |
+| `validation.py` | Überprüft Datumsangaben, Geldbeträge und andere Werte. |
+| `input_helpers.py` | Fragt die benötigten Angaben über die Konsole ab. |
+| `transaction_core.py` | Stellt gemeinsame Funktionen zum Erstellen und Suchen von Transaktionen bereit. |
+| `file_storage.py` | Speichert und lädt die Finanzdaten im JSON-Format. |
+| `transactions/` | Enthält Funktionen zum Erfassen, Bearbeiten und Löschen von Transaktionen. |
+| `reports/` | Enthält Transaktionsübersichten, Filter, Kategorienauswertungen und Monatsstatistiken. |
+| `planning/` | Enthält die Budgetverwaltung, Budgetwarnungen und Sparziele. |
+
+### Trennung von Eingabe, Validierung und Speicherung
+
+Die Anwendung unterscheidet zwischen drei Aufgaben:
+
+- **Eingabe:** `input_helpers.py` fragt Angaben vom Benutzer ab.
+- **Validierung:** `validation.py` überprüft, ob diese Angaben gültig sind.
+- **Speicherung:** `file_storage.py` speichert die Daten dauerhaft in einer JSON-Datei und lädt sie beim Programmstart.
+
+Durch diese Aufteilung haben die einzelnen Module klar definierte Aufgaben. Gemeinsam benötigte Funktionen können von mehreren Modulen verwendet werden.
 
 ### Datenmodell
 
@@ -175,29 +198,30 @@ Jede Transaktion besitzt eine eindeutige ID, einen Typ (`income` oder `expense`)
 - Ungültige Eingaben und beschädigte Datendateien werden erkannt und mit verständlichen Meldungen behandelt.
 - Beim Speichern wird zuerst eine temporäre Datei geschrieben und geschlossen; erst danach ersetzt sie die bestehende Datei.
 - Änderungen werden erst nach erfolgreicher Speicherung in den aktiven Datenbestand übernommen.
-- Persönliche Finanzdaten werden über `.gitignore` vom GitHub-Repository ausgeschlossen.
+- Der Ordner `data/` ist in `.gitignore` eingetragen, damit neue lokale Finanz- und Testdaten nicht versehentlich versioniert werden. Bereits von Git verfolgte Dateien werden dadurch nicht automatisch entfernt.
 
-## Qualitätssicherung und Tests
+## Tests
 
-Wir prüfen die Funktionen anhand normaler Anwendungsfälle und Grenzfälle, beispielsweise ungültige Beträge, falsche Daten, nicht vorhandene Transaktions-IDs, Budgetgrenzen und das erneute Laden gespeicherter Daten.
+Die Anwendung wurde manuell über die Kommandozeile getestet. Zu den durchgeführten Prüfungen gehören:
 
-**Automatisierte Tests ausführen** (sofern der Ordner `tests/` im Repository enthalten ist):
+- Erfassen und Anzeigen von Einnahmen und Ausgaben
+- Filtern nach Monat, Zeitraum, Kategorie, Transaktionstyp sowie Zeitraum und Kategorie kombiniert
+- Löschen einer Transaktion mit anschliessender Kontrolle der Transaktionsübersicht
+- Berechnung der Monatsstatistik anhand von Testeinnahmen und Testausgaben
+- Anzeigen der Kategorienübersicht und des Budgetstatus nach der Modulumstrukturierung
+- Speichern und erneutes Laden von Daten nach vollständigem Programmneustart
+
+### Manuellen Speichertest wiederholen
+
+Das Programm mit einer separaten Testdatei starten:
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 main.py --data data/testdaten.json
 ```
 
-**Einfache Lern- und Funktionstests ausführen** (sofern `learning_tests/` vorhanden ist):
+Eine Einnahme erfassen, das Programm mit Menüpunkt `0` beenden und mit demselben Befehl erneut starten. Unter Menüpunkt `3` muss die zuvor erfasste Einnahme weiterhin angezeigt werden.
 
-```bash
-python3 -m learning_tests
-```
-
-Unter Windows kann `python3` durch `py -3` ersetzt werden.
-
-Für die Abnahme ist zusätzlich ein manueller End-to-End-Test vorgesehen: Einnahme erfassen → Ausgabe erfassen → anzeigen → filtern → bearbeiten → Monatsstatistik prüfen → Budgetwarnung auslösen → Sparziel aktualisieren → löschen → Programm neu starten und gespeicherte Daten kontrollieren.
-
-Die Ergebnisse der **tatsächlich im Gruppenrepository ausgeführten Tests** sind im Projekt-Testprotokoll zu dokumentieren. Testzahlen aus einer separaten KI-Lernreferenz gelten nicht als Nachweis für das Gruppenprojekt.
+Die beschriebenen Funktionen wurden im Programm über das Menü ausprobiert.
 
 ## Projektteam und Aufgabenteilung
 
@@ -209,7 +233,23 @@ Das Projekt wird von drei Studierenden bearbeitet. Die folgende Tabelle beschrei
 | **Akshigan** | US 2, US 3, US 7, US 11 | Ausgaben, Anzeige, Kategorien und Sparziele |
 | **Harris** | US 4, US 6, US 8, US 12 | Filter, Löschen, Monatsstatistik und Speicherung |
 
-Die gemeinsame Entwicklung betrifft insbesondere Datenmodell, Eingabevalidierung, Transaktionslogik, Menüintegration, Tests und Dokumentation. Änderungen sollen schrittweise in eigenen Git-Branches erarbeitet, geprüft und in den Hauptbranch integriert werden. Commit- und Pull-Request-Verlauf dokumentieren die tatsächlichen Beiträge.
+Die gemeinsame Entwicklung betrifft insbesondere Datenmodell, Eingabevalidierung, Transaktionslogik, Menüintegration, Tests und Dokumentation. Für die Zusammenarbeit verwenden wir Git-Branches und Pull Requests. Die tatsächlichen Beiträge lassen sich anhand der Commits und Pull Requests nachvollziehen.
+
+### Änderung der Gruppenzusammensetzung
+
+Das Projekt wurde ursprünglich mit vier Gruppenmitgliedern gestartet. Im Verlauf des Projekts hat Marta die Gruppe verlassen, weshalb wir die Aufgabenverteilung entsprechend anpassen mussten.
+
+Wir haben uns entschieden, den ursprünglichen Projektumfang von zwölf User Stories beizubehalten. Die drei ursprünglich Marta zugeteilten User Stories wurden wie folgt auf die verbleibenden Gruppenmitglieder verteilt:
+
+| User Story | Neue verantwortliche Person |
+|---|---|
+| US 2 – Ausgaben erfassen | Akshigan |
+| US 6 – Transaktionen löschen | Harris |
+| US 10 – Budgetwarnungen | Ashmitha |
+
+Damit ist jedes der drei verbleibenden Gruppenmitglieder für vier User Stories verantwortlich.
+
+Die Neuverteilung erfolgte unter Berücksichtigung der bestehenden Funktionen und ihrer Abhängigkeiten, sodass zusammengehörende Aufgaben möglichst sinnvoll zugeordnet werden konnten.
 
 ## Bekannte Grenzen
 
