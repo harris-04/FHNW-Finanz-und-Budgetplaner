@@ -3,14 +3,14 @@
 from pathlib import Path
 
 from planning.budget import budget_dialog, show_budget, show_budget_warnings
-from stories.categories import show_categories
+from reports.categories import show_categories
 from stories.delete import delete_dialog
 from stories.edit import edit_dialog
 from stories.expenses import expense_dialog
 from stories.filters import filter_dialog
 from stories.income import income_dialog
 from stories.monthly import show_month
-from stories.overview import show_transactions
+from reports.overview import show_transactions
 from planning.savings import savings_dialog
 from stories.storage import DEFAULT_PATH, empty_data, load_data, save_data
 from input_helpers import ask_user, read_month

@@ -2,7 +2,7 @@
 # US 5 – Transaktionen bearbeiten
 
 from constants import EXPENSE_TYPE
-from stories.overview import show_transactions
+from reports.overview import show_transactions
 from transaction_core import find_transaction, create_transaction
 from input_helpers import read_id, read_transaction_type, read_transaction_details
 

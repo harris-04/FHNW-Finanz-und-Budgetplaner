@@ -1,7 +1,7 @@
 # Verantwortlichkeit: Harris
 
 
-from stories.overview import show_transactions
+from reports.overview import show_transactions
 from input_helpers import (read_category, read_choice, read_transaction_type, read_value) 
 from validation import (validate_category, validate_date, validate_month, validate_type,)
 
