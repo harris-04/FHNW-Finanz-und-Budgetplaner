@@ -7,9 +7,8 @@ from reports.categories import show_categories
 from transactions.delete import delete_dialog
 from transactions.edit import edit_dialog
 from transactions.expenses import expense_dialog
-from stories.filters import filter_dialog
+from reports.analysis import filter_dialog, show_monthly_statistics
 from transactions.income import income_dialog
-from stories.monthly import show_month
 from reports.overview import show_transactions
 from planning.savings import savings_dialog
 from file_storage import DEFAULT_PATH, create_empty_data, load_data, save_data
@@ -77,7 +76,7 @@ def run_menu(data, path):
             elif choice == "7":
                 show_categories(candidate["transactions"])
             elif choice == "8":
-                show_month(candidate["transactions"])
+                show_monthly_statistics(candidate["transactions"])
             elif choice == "9":
                 budget_dialog(candidate)
             elif choice == "10":
