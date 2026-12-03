@@ -4,11 +4,11 @@ from pathlib import Path
 
 from planning.budget import budget_dialog, show_budget, show_budget_warnings
 from reports.categories import show_categories
-from stories.delete import delete_dialog
-from stories.edit import edit_dialog
-from stories.expenses import expense_dialog
+from transactions.delete import delete_dialog
+from transactions.edit import edit_dialog
+from transactions.expenses import expense_dialog
 from stories.filters import filter_dialog
-from stories.income import income_dialog
+from transactions.income import income_dialog
 from stories.monthly import show_month
 from reports.overview import show_transactions
 from planning.savings import savings_dialog
