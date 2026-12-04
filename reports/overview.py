@@ -1,13 +1,14 @@
 #US 3 - Transaktionen anzeigen: Geplante Zuständigkeit: Akshigan
 
 from validation import format_money
+from constants import INCOME_TYPE
 
 
 def transaction_lines (items):
     #Erfasse lesbare Zeilen in Erfassungsreihenfolge
     lines = []
     for item in items:
-        if item ["type"] == "income":
+        if item ["type"] == INCOME_TYPE:
             kind = "Einnahme"
         else:
             kind = "Ausgabe"

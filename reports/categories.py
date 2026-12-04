@@ -2,6 +2,7 @@
 
 from reports.analysis import filter_transactions
 from constants import CATEGORIES
+from constants import EXPENSE_TYPE
 from validation import format_money
 
 def calculate_category_totals (items, month=None):
@@ -9,7 +10,7 @@ def calculate_category_totals (items, month=None):
     totals = {}
     for category in CATEGORIES:
         totals [category] = 0
-    for item in filter_transactions (items, month=month, kind="expense"):
+    for item in filter_transactions (items, month=month, kind=EXPENSE_TYPE):
         totals[item["category"]] += item ["amount_rappen"]
     return totals
 

@@ -12,41 +12,41 @@ def ask_user(prompt):
         raise EOFError
     return value
 
-def read_date (prompt):
+def read_date(prompt):
     #Lese und überprüfe ein Datum.
     while True:
         try:
-            value = ask_user (prompt)
+            value = ask_user(prompt)
             return validate_date (value)
         except ValueError as error:
-            print ("Ungültige Eingabe:", error)
+            print("Ungültige Eingabe:", error)
 
-def read_date_range ():
+def read_date_range():
     #Lese und überprüfe einen Datumszeitraum.
     while True:
-        start = read_date ("Von (YYYY-MM-DD):")
-        end = read_date ("Bis (YYYY-MM-DD):")
+        start = read_date("Von (YYYY-MM-DD):")
+        end = read_date("Bis (YYYY-MM-DD):")
         if end >= start:
             return start, end
-        print ("Enddatum darf nicht vor dem Startdatum liegen.")
+        print("Enddatum darf nicht vor dem Startdatum liegen.")
 
-def read_month (prompt):
+def read_month(prompt):
     #Lese und überprüfe einen Monat.
     while True:
         try:
-            value = ask_user (prompt)
-            return validate_month (value)
+            value = ask_user(prompt)
+            return validate_month(value)
         except ValueError as error:
-            print ("Ungültige Eingabe:", error)
+            print("Ungültige Eingabe:", error)
 
-def read_text (prompt):
+def read_text(prompt):
     #Lese und überprüfe einen Text
     while True:
         try:
-            value = ask_user (prompt)
-            return validate_text (value)
+            value = ask_user(prompt)
+            return validate_text(value)
         except ValueError as error:
-            print ("Ungültige Eingabe:", error)
+            print("Ungültige Eingabe:", error)
 
 
 def read_amount(prompt, allow_zero=False):

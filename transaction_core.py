@@ -7,7 +7,7 @@ from validation import (
 )
 
 def create_transaction(identifier, kind, day, amount, category, description):
-    # Erzeuge eine vollständig geprüfte Transaktion."""
+    # Erzeuge eine vollständig geprüfte Transaktion.
     require_integer(identifier)
     validate_type(kind)
     validate_date(day)
@@ -25,7 +25,7 @@ def create_transaction(identifier, kind, day, amount, category, description):
 
 
 def add_transaction(data, kind, day, amount, category, description):
-    # Füge eine Transaktion mit einer noch nie verwendeten ID hinzu."""
+    # Füge eine Transaktion mit einer noch nie verwendeten ID hinzu.
     identifier = data["next_transaction_id"]
     item = create_transaction(
         identifier, kind, day, amount, category, description,
@@ -36,7 +36,7 @@ def add_transaction(data, kind, day, amount, category, description):
 
 
 def find_transaction(data, identifier):
-    # Finde eine ID oder melde, dass sie nicht existiert."""
+    # Finde eine ID oder melde, dass sie nicht existiert.
     require_integer(identifier)
     for item in data["transactions"]:
         if item["id"] == identifier:
