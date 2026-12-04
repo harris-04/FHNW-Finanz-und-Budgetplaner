@@ -79,7 +79,7 @@ Mit **`0`** wird ein Menü verlassen beziehungsweise das Programm beendet. Bei E
 Ein möglicher Auszug aus der Ausgabe:
 
 ```text
-ID 1 | 2026-11-20 | Ausgabe | 4'590 Rp. (CHF 45.90) | Essen | Mittagessen
+ID1 | 2026-11-20 | Ausgabe | 4'590 Rp. (CHF 45.90) | Essen | Mittagessen
 ```
 
 Die Meldung **«Änderung gespeichert.»** bestätigt eine erfolgreich gespeicherte Änderung. Beim Neustart wird die Transaktion aus der JSON-Datei wieder geladen.
