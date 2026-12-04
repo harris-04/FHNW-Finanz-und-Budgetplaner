@@ -1,7 +1,7 @@
 #Gemeinsame Funktionen für Benutzereingaben
 
-from constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE, INCOME_CATEGORY
-from validation import (require_integer, parse_amount, validate_date, validate_month, validate_text)
+from core.constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE, INCOME_CATEGORY
+from core.validation import (require_integer, parse_amount, validate_date, validate_month, validate_text)
 
 def ask_user(prompt):
     #Erlaube bei jeder Eingabe Abbruch oder Programmende.

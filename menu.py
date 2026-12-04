@@ -11,8 +11,8 @@ from reports.analysis import show_filter_menu, show_monthly_statistics
 from transactions.income import enter_income
 from reports.overview import show_transactions
 from planning.savings import manage_savings_goals
-from file_storage import DEFAULT_PATH, create_empty_data, load_data, save_data
-from input_helpers import ask_user, read_month
+from core.file_storage import DEFAULT_PATH, create_empty_data, load_data, save_data
+from core.input_helpers import ask_user, read_month
 
 
 MENU = """

@@ -1,8 +1,8 @@
 #US 2 - Ausgaben erfassen: Zuständigkeit: Akshigan
 
-from transaction_core import add_transaction
-from input_helpers import read_transaction_details
-from constants import EXPENSE_TYPE
+from transactions.transaction_core import add_transaction
+from core.input_helpers import read_transaction_details
+from core.constants import EXPENSE_TYPE
 
 def add_expense(data, day, amount, category, description):
     # Erfasse eine Ausgabe über die gemeinsame Transaktionsprüfung

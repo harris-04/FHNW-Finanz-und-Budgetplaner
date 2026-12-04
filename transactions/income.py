@@ -1,8 +1,8 @@
 # Verantwortlichkeit: Ashmitha
 
-from constants import INCOME_TYPE, INCOME_CATEGORY
-from transaction_core import add_transaction
-from input_helpers import read_transaction_details
+from core.constants import INCOME_TYPE, INCOME_CATEGORY
+from transactions.transaction_core import add_transaction
+from core.input_helpers import read_transaction_details
 
 
 def add_income(data, day, amount, description):

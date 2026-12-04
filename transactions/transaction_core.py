@@ -1,7 +1,7 @@
 # Gemeinsame Transaktionsprüfung, ID-Vergabe und Suche.
 
-from constants import EXPENSE_TYPE, INCOME_CATEGORY
-from validation import (
+from core.constants import EXPENSE_TYPE, INCOME_CATEGORY
+from core.validation import (
     require_integer, validate_category, validate_date, validate_text,
     validate_type,
 )

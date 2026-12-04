@@ -125,27 +125,28 @@ Die `main.py` startet die Anwendung. Die `menu.py` stellt das Hauptmenü bereit 
 FHNW-Finanz-und-Budgetplaner/
 ├── main.py
 ├── menu.py
-├── constants.py
-├── validation.py
-├── input_helpers.py
-├── transaction_core.py
-├── file_storage.py
-│
+├── core/
+│   ├── __init__.py
+│   ├── constants.py
+│   ├── validation.py
+│   ├── input_helpers.py
+│   └── file_storage.py
 ├── transactions/
+│   ├── __init__.py
+│   ├── transaction_core.py
 │   ├── income.py
 │   ├── expenses.py
 │   ├── edit.py
 │   └── delete.py
-│
 ├── reports/
+│   ├── __init__.py
 │   ├── overview.py
 │   ├── categories.py
 │   └── analysis.py
-│
 ├── planning/
+│   ├── __init__.py
 │   ├── budget.py
 │   └── savings.py
-│
 ├── README.md
 └── .gitignore
 ```
@@ -155,15 +156,17 @@ FHNW-Finanz-und-Budgetplaner/
 | Modul | Aufgabe |
 |---|---|
 | `main.py` | Startet das Programm. |
-| `menu.py` | Zeigt das Hauptmenü und verarbeitet die Menüauswahl. |
-| `constants.py` | Enthält gemeinsam verwendete feste Werte, beispielsweise Transaktionstypen und Kategorien. |
-| `validation.py` | Überprüft Datumsangaben, Geldbeträge und andere Werte. |
-| `input_helpers.py` | Fragt die benötigten Angaben über die Konsole ab. |
-| `transaction_core.py` | Stellt gemeinsame Funktionen zum Erstellen und Suchen von Transaktionen bereit. |
-| `file_storage.py` | Speichert und lädt die Finanzdaten im JSON-Format. |
+| `menu.py` | Zeigt das Hauptmenü an und verarbeitet die Menüauswahl. |
+| `core/constants.py` | Enthält gemeinsam verwendete feste Werte, beispielsweise Transaktionstypen und Kategorien. |
+| `core/validation.py` | Überprüft Datumsangaben, Geldbeträge und andere Werte. |
+| `core/input_helpers.py` | Fragt die benötigten Angaben über die Konsole ab. |
+| `core/file_storage.py` | Speichert und lädt die Finanzdaten im JSON-Format. |
+| `transactions/transaction_core.py` | Enthält gemeinsame Funktionen zum Erstellen und Suchen von Transaktionen. |
 | `transactions/` | Enthält Funktionen zum Erfassen, Bearbeiten und Löschen von Transaktionen. |
 | `reports/` | Enthält Transaktionsübersichten, Filter, Kategorienauswertungen und Monatsstatistiken. |
 | `planning/` | Enthält die Budgetverwaltung, Budgetwarnungen und Sparziele. |
+
+Das Package `core/` enthält gemeinsam benötigte Grundlagen wie Konstanten, Eingaben, Validierung und Speicherung. In `transactions/` sind die Funktionen zur Verwaltung von Transaktionen und die gemeinsame Transaktionslogik zusammengefasst.
 
 ### Trennung von Eingabe, Validierung und Speicherung
 
