@@ -1,7 +1,7 @@
 #US 3 - Transaktionen anzeigen: Geplante Zuständigkeit: Akshigan
 
-from validation import format_money
-from constants import INCOME_TYPE
+from core.validation import format_money
+from core.constants import INCOME_TYPE
 
 
 def transaction_lines (items):

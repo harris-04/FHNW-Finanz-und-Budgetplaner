@@ -1,7 +1,7 @@
 #Gemeinsame Prüfungen und exakte Betragsformatierung.
 
 from datetime import date
-from constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE
+from core.constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE
 
 def require_integer(value, minimum=1):
     #Prüfe ganze Zahlen; bool ist trotz int-Verwandtschaft ungültig.

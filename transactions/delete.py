@@ -2,8 +2,8 @@
 
 
 from reports.overview import show_transactions
-from transaction_core import find_transaction
-from input_helpers import read_choice, read_id
+from transactions.transaction_core import find_transaction
+from core.input_helpers import read_choice, read_id
 
 
 def delete_transaction(data, identifier):

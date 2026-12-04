@@ -5,11 +5,11 @@
 import json
 from pathlib import Path
 
-from transaction_core import create_transaction
-from validation import require_integer, validate_month, validate_text
+from transactions.transaction_core import create_transaction
+from core.validation import require_integer, validate_month, validate_text
 
 
-PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_PATH = PROJECT_DIR / "data" / "finance_data.json"
 
 

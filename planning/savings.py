@@ -1,8 +1,8 @@
 # Zuständigkeit: Akshigan
 # Sparziele werden unabhängig von Transaktionen geführt"
 
-from input_helpers import (read_amount, read_choice, read_id, read_text)
-from validation import (format_money, require_integer, validate_text)
+from core.input_helpers import (read_amount, read_choice, read_id, read_text)
+from core.validation import (format_money, require_integer, validate_text)
 
 def add_goal (data, name, target, saved):
     "Lege ein Ziel an: Bereits Gespartes darf null sein"
@@ -33,11 +33,11 @@ def goal_progress(goal):
     "Liefere Restbetrag Zielstatus und Prozenttext mit zwei Stellen"
     target = require_integer (goal ["target_rappen"])
     saved = require_integer (goal ["saved_rappen"], 0)
-    # Nur die Anzeige nutzt float: Geld und Zielstatus bleiben exakt.
-    progress = saved / target * 100
+    # Berechne den Fortschritt ohne float auf zwei Nachkommastellen.
+    percent_hundredths = (saved * 10000 + target // 2) // target
     remaining = max (0, target - saved)
     return {"remaining": remaining,
-            "percent": f"{progress:.2f}%",
+            "percent": f"{percent_hundredths // 100}.{percent_hundredths % 100:02d}%",
             "reached": saved >= target}
 
 def show_savings_goals(data):

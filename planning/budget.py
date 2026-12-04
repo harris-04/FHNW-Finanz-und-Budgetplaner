@@ -3,9 +3,9 @@
 # US 10 – Budgetwarnungen
 
 from reports.analysis import monthly_statistics
-from constants import BUDGET_WARNING_PERCENT
-from input_helpers import (read_amount, read_choice, read_month)
-from validation import (format_money, require_integer, validate_month)
+from core.constants import BUDGET_WARNING_PERCENT
+from core.input_helpers import (read_amount, read_choice, read_month)
+from core.validation import (format_money, require_integer, validate_month)
 
 def is_budget_warning_needed(spent, limit):
     #Prüfe die Warnschwelle exakt mit ganzzahligen Rappen.
