@@ -1,6 +1,6 @@
 # Verantwortlichkeit: Harris
 
-# Valdierte JSON Datei laden und in eine temporäre Datei speichern
+# Lädt und speichert überprüfte Finanzdaten als JSON.
 
 import json
 from pathlib import Path
@@ -24,12 +24,12 @@ def create_empty_data():
 def check_data_fields(value, expected):
     # Kontrolliert, ob das Dictionary genau die richtigen Schlüssel hat.
     if not isinstance(value, dict):
-        raise ValueError("Ungültige Datenstrucktur oder unbekannte Felder")
-    if len(value) != len (expected):
-        raise ValueError("Ungültige Datenstrucktur oder unbekannte Felder")
+        raise ValueError("Ungültige Datenstruktur oder unbekannte Felder")
+    if len(value) != len(expected):
+        raise ValueError("Ungültige Datenstruktur oder unbekannte Felder")
     for key in expected:
         if key not in value:
-            raise ValueError("Ungültige Datenstrucktur oder unbekannte Felder")
+            raise ValueError("Ungültige Datenstruktur oder unbekannte Felder")
 
 
 def validate_ids(ids, next_id):
@@ -39,11 +39,12 @@ def validate_ids(ids, next_id):
     for identifier in ids:
         if identifier in seen or identifier >= next_id:
             raise ValueError("Doppelte IDs oder ungültiger ID-Zähler")
-        seen.append (identifier)
+        seen.append(identifier)
 
 
 def validate_data(data):
-    # Prüft, ob alle gespeicherten Finanzdaten gültig sind. Also, ob Liste; Dic.
+    # Prüft die Struktur und Werte der gespeicherten Finanzdaten --> ob alle gespeicherten Finanzdaten gültig sind.
+    # Also, ob Liste; Dic.
     check_data_fields(data, create_empty_data())
     for name in ("transactions", "savings_goals"):
         if not isinstance(data[name], list):
@@ -75,15 +76,15 @@ def validate_data(data):
     return data
 
 
-def load_data (path=DEFAULT_PATH):
-# Lädt die Daten aus der JSON-Datei (gibt leere Daten zurück, falls die Datei fehlt
+def load_data(path=DEFAULT_PATH):
+    # Lädt die Daten aus der JSON-Datei (gibt leere Daten zurück, falls die Datei fehlt
     path = Path(path)
     try:
         with open(path, "r", encoding="utf-8") as stream:
             data = json.load(stream)
     except FileNotFoundError:
         return create_empty_data()
-    except (ValueError, UnicodeError, RecursionError) as error:
+    except(ValueError, UnicodeError, RecursionError) as error:
         raise ValueError(f"Die Datei konnte nicht gelesen werden: {error}") from error
     return validate_data(data)
 
@@ -100,7 +101,7 @@ def save_data(data, path=DEFAULT_PATH):
     # Vorhandene Reste erhalten und einen freien Namen verwenden.
     while True:
         try:
-            stream = open (temporary, "x", encoding="utf-8")
+            stream = open(temporary, "x", encoding="utf-8")
             break
         except FileExistsError:
             number += 1

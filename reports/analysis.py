@@ -4,6 +4,7 @@
 from reports.overview import show_transactions
 from input_helpers import read_category, read_choice, read_date_range, read_month, read_transaction_type
 from validation import format_money, validate_category, validate_date, validate_month, validate_type
+from constants import INCOME_TYPE, EXPENSE_TYPE
 
 
 def filter_transactions(items, month=None, start=None, end=None,
@@ -32,7 +33,7 @@ def filter_transactions(items, month=None, start=None, end=None,
         if kind is not None and item["type"] != kind:
             continue
         if category is not None:
-            if item["type"] != "expense" or item["category"] != category:
+            if item["type"] != EXPENSE_TYPE or item["category"] != category:
                 continue
         result.append(item)
     return result
@@ -74,7 +75,7 @@ def monthly_statistics(items, month):
     expenses = 0
 
     for item in filter_transactions(items, month=month):
-        if item["type"] == "income":
+        if item["type"] == INCOME_TYPE:
             income += item["amount_rappen"]
         else:
             expenses += item["amount_rappen"]

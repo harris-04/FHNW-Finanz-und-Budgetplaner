@@ -12,20 +12,6 @@ def ask_user(prompt):
         raise EOFError
     return value
 
-def read_value (prompt, kind):
-    #Wiederhole eine Eingabe bis zur erfolgreichen Validierung."""
-    while True:
-        try:
-            value = ask_user(prompt)
-            if kind == "date":
-                return validate_date(value)
-            elif kind == "month":
-                return validate_month(value)
-            else:
-                return validate_text(value)
-        except ValueError as error:
-            print("Ungültige Eingabe:", error)
-
 def read_date (prompt):
     #Lese und überprüfe ein Datum.
     while True:
