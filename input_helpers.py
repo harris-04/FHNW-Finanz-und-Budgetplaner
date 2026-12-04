@@ -50,7 +50,7 @@ def read_text(prompt):
 
 
 def read_amount(prompt, allow_zero=False):
-    #Lese einen CHF-Betrag und liefere ganze Rappen."""
+    #Lese einen CHF-Betrag und liefere ganze Rappen.
     while True:
         try:
             return parse_amount(ask_user(prompt + " (CHF):"), allow_zero)
@@ -59,7 +59,7 @@ def read_amount(prompt, allow_zero=False):
 
 
 def read_id(prompt):
-    #Lese eine positive ganzzahlige ID."""
+    #Lese eine positive ganzzahlige ID.
     while True:
         try:
             return require_integer(int(ask_user(prompt)))
@@ -68,7 +68,7 @@ def read_id(prompt):
 
 
 def read_choice(prompt, choices):
-    #Prüfe eine Auswahl anhand der sichtbaren Menüschlüssel."""
+    #Prüfe eine Auswahl anhand der sichtbaren Menüschlüssel.
     while True:
         choice = ask_user(prompt)
         if choice in choices:
@@ -77,7 +77,7 @@ def read_choice(prompt, choices):
 
 
 def read_category():
-    #Lese eine Ausgabenkategorie über eine nummerierte Auswahl."""
+    #Lese eine Ausgabenkategorie über eine nummerierte Auswahl.
     choices = {}
     for index in range(len(CATEGORIES)):
         category = CATEGORIES[index]
@@ -96,7 +96,7 @@ def read_transaction_type():
 
 
 def read_transaction_details(kind):
-    #Sammle alle Felder, bevor eine Transaktion verändert wird."""
+    #Sammle alle Felder, bevor eine Transaktion verändert wird.
     day = read_date("Datum (YYYY-MM-DD):")
     amount = read_amount("Betrag")
     category = INCOME_CATEGORY
