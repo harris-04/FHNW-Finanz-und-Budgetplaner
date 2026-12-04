@@ -12,7 +12,7 @@ def delete_transaction(data, identifier):
     data ["transactions"].remove(item)
 
 
-def delete_dialog(data):
+def delete_transaction_from_menu(data):
     # Zeigt den Eintrag an und löscht ihn erst nach ausdrücklichem "JA".
     identifier = read_id("Zu löschende ID:")
     show_transactions([find_transaction(data, identifier)])

@@ -39,7 +39,7 @@ def filter_transactions(items, month=None, start=None, end=None,
     return result
 
 
-def filter_dialog(items):
+def show_filter_menu(items):
     # Zeigt das Filter-Menü an und führt den gewählten Filter aus.
     while True:
         print("\n1. Nach Monat filtern\n2. Nach Zeitraum filtern")

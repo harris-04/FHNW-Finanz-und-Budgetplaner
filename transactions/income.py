@@ -12,7 +12,7 @@ def add_income(data, day, amount, description):
     )
 
 
-def income_dialog(data):
+def enter_income(data):
     # Erfasse alle Angaben und füge die geprüfte Buchung hinzu.
     fields = read_transaction_details(INCOME_TYPE)
     add_income(

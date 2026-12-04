@@ -56,7 +56,7 @@ def show_budget(data, month):
     print(result["message"])
 
 
-def budget_dialog(data):
+def manage_budget(data):
     # Lege ein Budget fest, ändere es oder zeige es an."""
     print("1. Budget festlegen/ändern\n2. Budget anzeigen\n0. Zurück")
     choice = read_choice("Auswahl:", ("0", "1", "2"))

@@ -8,7 +8,7 @@ def add_expense (data, day, amount, category, description):
     #Erfasse eine Ausgabe über die gemeinsame Transaktionsprüfung"
     return add_transaction (data, "expense", day, amount, category, description)
 
-def expense_dialog (data):
+def enter_expense(data):
     #Erfasse alle Angaben und füge die geprüfte Buchung hinzu
     fields = read_transaction_details (EXPENSE_TYPE)
     add_expense (data, fields ["date"], fields ["amount_rappen"], fields ["category"], fields ["description"])

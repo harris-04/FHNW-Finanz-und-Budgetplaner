@@ -17,7 +17,7 @@ def edit_transaction(data, identifier, kind, day, amount, category,
     old.update(replacement)
 
 
-def edit_dialog(data):
+def edit_transaction_from_menu(data):
     # Zeige den alten Eintrag und erfasse seine Ersatzwerte.
     show_transactions(data["transactions"])
     identifier = read_id("Zu bearbeitende ID:")
