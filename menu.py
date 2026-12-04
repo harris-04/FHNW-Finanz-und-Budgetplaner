@@ -62,28 +62,28 @@ def run_menu(data, path):
             candidate = copy_data(data)
             months = []
             if choice == "1":
-                income_dialog(candidate)
+                enter_income(candidate)
             elif choice == "2":
-                months = expense_dialog(candidate)
+                months = enter_expense(candidate)
             elif choice == "3":
                 show_transactions(candidate["transactions"])
             elif choice == "4":
-                filter_dialog(candidate["transactions"])
+                show_filter_menu(candidate["transactions"])
             elif choice == "5":
-                months = edit_dialog(candidate)
+                months = edit_transaction_from_menu(candidate)
             elif choice == "6":
-                delete_dialog(candidate)
+                delete_transaction_from_menu(candidate)
             elif choice == "7":
                 show_categories(candidate["transactions"])
             elif choice == "8":
                 show_monthly_statistics(candidate["transactions"])
             elif choice == "9":
-                budget_dialog(candidate)
+                manage_budget(candidate)
             elif choice == "10":
                 month = read_month("Monat (YYYY-MM):")
                 show_budget(candidate, month)
             elif choice == "11":
-                savings_dialog(candidate)
+                manage_savings_goals(candidate)
             else:
                 print("Ungültige Menüoption.")
             if candidate != data:
