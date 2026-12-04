@@ -2,15 +2,15 @@
 
 from pathlib import Path
 
-from planning.budget import budget_dialog, show_budget, show_budget_warnings
+from planning.budget import manage_budget, show_budget, show_budget_warnings
 from reports.categories import show_categories
-from transactions.delete import delete_dialog
-from transactions.edit import edit_dialog
-from transactions.expenses import expense_dialog
-from reports.analysis import filter_dialog, show_monthly_statistics
-from transactions.income import income_dialog
+from transactions.delete import delete_transaction_from_menu
+from transactions.edit import edit_transaction_from_menu
+from transactions.expenses import enter_expense
+from reports.analysis import show_filter_menu, show_monthly_statistics
+from transactions.income import enter_income
 from reports.overview import show_transactions
-from planning.savings import savings_dialog
+from planning.savings import manage_savings_goals
 from file_storage import DEFAULT_PATH, create_empty_data, load_data, save_data
 from input_helpers import ask_user, read_month
 
