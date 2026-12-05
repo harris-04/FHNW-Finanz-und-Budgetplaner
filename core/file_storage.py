@@ -77,7 +77,7 @@ def validate_data(data):
 
 
 def load_data(path=DEFAULT_PATH):
-    # Lädt die Daten aus der JSON-Datei (gibt leere Daten zurück, falls die Datei fehlt
+    # Lädt die Daten aus der JSON-Datei (gibt leere Daten zurück, falls die Datei fehlt)
     path = Path(path)
     try:
         with open(path, "r", encoding="utf-8") as stream:

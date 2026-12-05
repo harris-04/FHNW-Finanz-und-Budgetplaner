@@ -1,5 +1,5 @@
 # Zuständigkeit: Akshigan
-# Sparziele werden unabhängig von Transaktionen geführt"
+# Sparziele werden unabhängig von Transaktionen geführt
 
 from core.input_helpers import (read_amount, read_choice, read_id, read_text)
 from core.validation import (format_money, require_integer, validate_text)
