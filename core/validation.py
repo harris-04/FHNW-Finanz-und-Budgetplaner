@@ -1,3 +1,4 @@
+#Zuständigkeit: Harris, Ashmitha, Akshigan
 #Gemeinsame Prüfungen und exakte Betragsformatierung.
 
 from datetime import date

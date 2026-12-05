@@ -1,3 +1,5 @@
+#Zuständigkeit: Ashmitha, Akshigan
+
 INCOME_TYPE = "income"
 EXPENSE_TYPE = "expense"
 INCOME_CATEGORY = "Einnahmen"

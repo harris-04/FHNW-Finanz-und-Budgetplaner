@@ -1,3 +1,4 @@
+#Zuständigkeit: Harris, Ashmitha, Akshigan
 #Gemeinsame Funktionen für Benutzereingaben
 
 from core.constants import CATEGORIES, INCOME_TYPE, EXPENSE_TYPE, INCOME_CATEGORY

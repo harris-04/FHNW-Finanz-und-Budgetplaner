@@ -1,3 +1,4 @@
+# Zuständigkeit: Harris, Ashmitha, Akshigan
 # Gemeinsame Transaktionsprüfung, ID-Vergabe und Suche.
 
 from core.constants import EXPENSE_TYPE, INCOME_CATEGORY

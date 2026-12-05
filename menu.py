@@ -1,4 +1,5 @@
-"""Hauptmenü, Start des Datenbestands und zentrale Speicherung."""
+#Zuständigkeit: Harris, Ashmitha, Akshigan
+# Hauptmenü, Start des Datenbestands und zentrale Speicherung."""
 
 from pathlib import Path
 

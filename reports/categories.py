@@ -1,4 +1,4 @@
-
+Zuständigkeit: Akshigan
 
 from reports.analysis import filter_transactions
 from core.constants import CATEGORIES
