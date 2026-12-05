@@ -88,7 +88,7 @@ def read_category():
 
 
 def read_transaction_type():
-    #Lese Einnahme oder Ausgabe."""
+    #Lese Einnahme oder Ausgabe.
     choice = read_choice("1. Einnahme / 2. Ausgabe:", ("1", "2"))
     if choice == "1":
         return INCOME_TYPE
