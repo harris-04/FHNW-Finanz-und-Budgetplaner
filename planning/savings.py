@@ -5,7 +5,7 @@ from core.input_helpers import (read_amount, read_choice, read_id, read_text)
 from core.validation import (format_money, require_integer, validate_text)
 
 def add_goal (data, name, target, saved):
-    "Lege ein Ziel an: Bereits Gespartes darf null sein"
+    #Lege ein Ziel an: Bereits Gespartes darf null sein
     name = validate_text (name)
     require_integer (target)
     require_integer(saved, 0)
@@ -15,7 +15,7 @@ def add_goal (data, name, target, saved):
     return identifier
 
 def find_goal(data, identifier):
-    "Suche ein Sparziel anhand seiner ID"
+    #Suche ein Sparziel anhand seiner ID"
     require_integer (identifier)
     for goal in data ["savings_goals"]:
         if goal ["id"] == identifier:
@@ -23,14 +23,14 @@ def find_goal(data, identifier):
     raise ValueError ("Sparziel-ID nicht gefunden")
 
 def update_saved(data, identifier, saved):
-    "Setze den gesamten gesparten Betrag, keine zusätzlichen Einzahlungen"
+    #Aktualisiere den gesamten gesparten Betrag, keine zusätzlichen Einzahlungen
 
     require_integer (saved, 0)
     goal = find_goal (data, identifier)
     goal ["saved_rappen"] = saved
 
 def goal_progress(goal):
-    "Liefere Restbetrag Zielstatus und Prozenttext mit zwei Stellen"
+    #Liefere Restbetrag Zielstatus und Prozenttext mit zwei Stellen"
     target = require_integer (goal ["target_rappen"])
     saved = require_integer (goal ["saved_rappen"], 0)
     # Berechne den Fortschritt ohne float auf zwei Nachkommastellen.
@@ -41,7 +41,7 @@ def goal_progress(goal):
             "reached": saved >= target}
 
 def show_savings_goals(data):
-    "Zeige alle Sparziele mit Fortschritt und Restbetrag"
+    #Zeige alle Sparziele mit Fortschritt und Restbetrag
     if not data ["savings_goals"]:
         print ("Kein Sparziel vorhanden.")
     for goal in data ["savings_goals"]:
