@@ -254,6 +254,21 @@ Damit ist jedes der drei verbleibenden Gruppenmitglieder für vier User Stories 
 
 Die Neuverteilung erfolgte unter Berücksichtigung der bestehenden Funktionen und ihrer Abhängigkeiten, sodass zusammengehörende Aufgaben möglichst sinnvoll zugeordnet werden konnten.
 
+## Verwendete Quellen und Hilfsmittel
+
+Bei der Entwicklung unseres Finanz- und Budgetplaners wurden folgende Quellen und Hilfsmittel verwendet:
+
+| Quelle / Hilfsmittel | Verwendungszweck |
+|---|---|
+| FHNW-Unterrichtsunterlagen und Jupyter Notebooks | Grundlage für die verwendeten Python-Konzepte und Programmiertechniken. |
+| [W3Schools – Python Tutorial](https://www.w3schools.com/python/) | Nachschlagen von Python-Funktionen, Syntax und Anwendungsbeispielen. |
+| [PizzaRP – Referenzprojekt der FHNW](https://github.com/Python-Foundations-Programming/PizzaRP-Pizzeria-Reference-Project) | Orientierung bezüglich Projektaufbau und Modulstruktur. |
+| [ChatGPT (OpenAI)](https://chatgpt.com/) | Erklärungen zu Python-Konzepten, Codevorschläge, Unterstützung bei der Fehlersuche, Verbesserung der Programmstruktur und Dokumentation. |
+| Visual Studio Code | Entwicklung, Bearbeitung und Testen des Programmcodes. |
+| Git und GitHub | Versionsverwaltung, Zusammenarbeit im Team und Dokumentation der einzelnen Projektbeiträge. |
+
+Die KI-gestützten Vorschläge wurden im weiteren Entwicklungsverlauf überprüft, teilweise übernommen und angepasst. Die Anwendung wurde anhand der User Stories und des Coaching-Feedbacks weiterentwickelt und getestet.
+
 ## Bekannte Grenzen
 
 - Das Programm ist eine **lokale Konsolenanwendung** ohne grafische Oberfläche.
